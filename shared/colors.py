@@ -1,4 +1,7 @@
-def gradient_color(angle: float):
+ADJ_COUNT_POSITIVE = (117, 204, 108)
+ADJ_COUNT_NEGATIVE = (204, 110, 114)
+
+def gradient_color(angle):
     if angle <= 90:
         t = angle / 90.0
         red = int(255 * t)
@@ -9,11 +12,9 @@ def gradient_color(angle: float):
     green = int(255 * (1 - t))
     return (red, green, 0)
 
-
-def certainty_color(pct: float):
-    pct = max(0.0, min(100.0, pct))
-    return gradient_color((100 - pct) * 1.8)
-
+def certainty_color(percentage):
+    percentage = max(0.0, min(100.0, percentage))
+    return gradient_color((100 - percentage) * 1.8)
 
 def blind_evaluation_color(evaluation):
     colors = {
@@ -43,12 +44,10 @@ def hex_to_rgb(hexstr, fallback=(0, 0, 0)):
     except Exception:
         return fallback
 
-
 def with_alpha(color, alpha_float):
     r, g, b = color[0], color[1], color[2]
     a = max(0, min(255, int(alpha_float * 255)))
     return (r, g, b, a)
-
 
 def format_blind_evaluation(evaluation):
     evaluations = {
@@ -60,3 +59,14 @@ def format_blind_evaluation(evaluation):
         "NOT_IN_RING": "not in any ring",
     }
     return evaluations.get(evaluation, evaluation)
+
+def is_valid_hex_color(value):
+    if not isinstance(value, str):
+        return False
+    if len(value) != 7 or not value.startswith("#"):
+        return False
+    try:
+        int(value[1:], 16)
+    except ValueError:
+        return False
+    return True

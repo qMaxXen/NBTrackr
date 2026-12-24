@@ -23,13 +23,11 @@ def get_latest_github_release_version():
         print(f"[Version Check Error] {e}")
         return None
 
-
 def check_for_update(current_version):
     latest_version = get_latest_github_release_version()
     if latest_version and latest_version != current_version:
         return latest_version
     return None
-
 
 def check_and_update(current_version, script_dir):
     try:
