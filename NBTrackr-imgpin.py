@@ -28,6 +28,10 @@ configure_logging()
 if __name__ == "__main__":
     signal.signal(signal.SIGINT, signal.SIG_DFL)
     print(f"NBTrackr version: {APP_VERSION}\n")
+    print('To configure NBTrackr, run "nbtrackr --settings"\n')
+
+    if os.environ.get("XDG_SESSION_TYPE", "").lower() == "x11":
+        print("On X11, you need a compositor (e.g. picom) running to make opacity settings work.")
 
     check_ninjabrainbot_version()
 
