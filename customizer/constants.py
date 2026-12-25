@@ -1,7 +1,7 @@
 from shared.default_customizations import DEFAULT_CUSTOMIZATIONS
 
 BUNDLED_FONT_PATH = DEFAULT_CUSTOMIZATIONS["font_name"]
-BUNDLED_FONT_LABEL = "LiberationSans-Bold (Bundled)"
+BUNDLED_FONT_LABEL = "OpenSans-Regular (Bundled)"
 
 COLUMN_LABELS = {
     "distance": "Distance",

@@ -135,6 +135,10 @@ def get_customizations():
         except Exception:
             logger.exception("[Config] Failed to load customizations")
 
+        for font in ("LiberationSans/LiberationSans-Bold.ttf", "OpenSans/OpenSans-Regular.ttf"):
+            if str(data["font_name"]).endswith("/assets/" + font):
+                data["font_name"] = os.path.join(ASSETS_DIR, font)
+
         try:
             customizations = Customizations.from_dict(data)
         except Exception:

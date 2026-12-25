@@ -1,5 +1,6 @@
 import os
 from customizer.constants import BUNDLED_FONT_LABEL, BUNDLED_FONT_PATH
+from core.config import ASSETS_DIR
 
 FONT_SEARCH_DIRECTORIES = [
     "/usr/share/fonts",
@@ -20,6 +21,11 @@ def find_system_fonts():
                     fonts[os.path.splitext(file_name)[0]] = os.path.join(root, file_name)
 
     sorted_fonts = dict(sorted(fonts.items(), key=lambda item: item[0].lower()))
-    result = {BUNDLED_FONT_LABEL: BUNDLED_FONT_PATH}
+    result = {
+        BUNDLED_FONT_LABEL: BUNDLED_FONT_PATH,
+        "LiberationSans-Bold (Bundled)": os.path.join(
+            ASSETS_DIR, "LiberationSans", "LiberationSans-Bold.ttf"
+        ),
+    }
     result.update(sorted_fonts)
     return result

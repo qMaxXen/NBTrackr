@@ -19,8 +19,8 @@ DEFAULT_CUSTOMIZATIONS = {
     "font_name": os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
         "assets",
-        "LiberationSans",
-        "LiberationSans-Bold.ttf",
+        "OpenSans",
+        "OpenSans-Regular.ttf",
     ),
     "font_size": 18,
     "background_color": "#1E1E1E",

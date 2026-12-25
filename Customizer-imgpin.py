@@ -67,11 +67,6 @@ def main():
     tk.Button(button_row, text="Reset", command=reset_settings).pack(side="left", padx=5)
     tk.Button(button_row, text="Exit", command=root.destroy).pack(side="right")
 
-    def adjust_window_height():
-        root.update_idletasks()
-        root.geometry("")
-
-    root.after(150, adjust_window_height)
     root.mainloop()
     application.quit()
 

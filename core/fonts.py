@@ -17,7 +17,7 @@ def load_overlay_font(size, custom_font_path=""):
         else:
             return font
 
-    font_path = os.path.join(ASSETS_DIR, "LiberationSans", "LiberationSans-Bold.ttf")
+    font_path = os.path.join(ASSETS_DIR, "OpenSans", "OpenSans-Regular.ttf")
     if os.path.isfile(font_path):
         font = create_font(size, font_path)
         if font is None:
