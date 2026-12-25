@@ -20,7 +20,7 @@ def main():
 
     root = tk.Tk()
     root.title("NBTrackr Settings")
-    root.resizable(False, False)
+    root.resizable(True, True)
 
     settings = CustomizerSettings(asdict(get_customizations()), find_system_fonts())
 
@@ -62,7 +62,7 @@ def main():
         messagebox.showinfo("Reset Complete", "Settings have been reset to defaults.")
 
     button_row = tk.Frame(root)
-    button_row.pack(side="bottom", fill="x", pady=10, padx=10)
+    button_row.pack(side="bottom", fill="x", pady=10, padx=10, before=notebook)
     tk.Button(button_row, text="Save Settings", command=save_settings).pack(side="left")
     tk.Button(button_row, text="Reset", command=reset_settings).pack(side="left", padx=5)
     tk.Button(button_row, text="Exit", command=root.destroy).pack(side="right")

@@ -27,7 +27,7 @@ configure_logging()
 
 if __name__ == "__main__":
     signal.signal(signal.SIGINT, signal.SIG_DFL)
-    print(f"NBTrackr version: {APP_VERSION}\n")
+    print(f"NBTrackr version: {APP_VERSION}")
     print('To configure NBTrackr, run "nbtrackr --settings"\n')
 
     if os.environ.get("XDG_SESSION_TYPE", "").lower() == "x11":
