@@ -134,13 +134,6 @@ def save_config():
     except Exception:
         logger.exception("[Config] Failed to save settings.json")
 
-def get_virtual_desktop_geometry(app):
-    combined_geometry = None
-    for screen in app.screens():
-        screen_geometry = screen.geometry()
-        combined_geometry = screen_geometry if combined_geometry is None else combined_geometry.united(screen_geometry)
-    return combined_geometry
-
 def create_overlay_window(app):
     global window, main_thread_queue
 
@@ -152,16 +145,9 @@ def create_overlay_window(app):
         try:
             window.move(saved_x, saved_y)
 
-            desktop_rect = get_virtual_desktop_geometry(app)
-            logger.debug("[Window] Desktop rect: %s", desktop_rect)
-            logger.debug("[Window] Window rect: %s", window.geometry())
-
-            if not desktop_rect.intersects(window.geometry()):
-                print(
-                    f"Window at ({saved_x}, {saved_y}) is off-screen. "
-                    "Resetting to (0, 0)."
-                )
-                window.move(0, 0)
+            if not any(screen.geometry().adjusted(-200, -80, -50, -50).contains(saved_x, saved_y) for screen in app.screens()):
+                print(f"Window at ({saved_x}, {saved_y}) is off-screen. Resetting to the primary screen.")
+                window.move(app.primaryScreen().geometry().topLeft())
                 save_config()
         except Exception:
             logger.exception("Failed to restore saved window position (%s, %s)", saved_x, saved_y)
