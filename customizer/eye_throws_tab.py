@@ -1,6 +1,5 @@
 import tkinter as tk
 from tkinter import ttk
-
 from customizer.constants import (
     ANGLE_MODE_LABELS,
     COLUMN_LABELS,
@@ -13,6 +12,7 @@ from customizer.overlay_previews import (
 from customizer.preview_window import PreviewWindow
 from customizer.widgets import (
     HideAfterRow,
+    SubCheckboxRow,
     clear_combobox_selection,
     create_checkbox_row,
     create_combobox_row,
@@ -63,6 +63,13 @@ class EyeThrowsTab:
         )
         create_checkbox_row(
             content, "Show angle adjustment count", settings.angle_adjustment_count
+        )
+        self.raw_angle_row = SubCheckboxRow(
+            content,
+            "Show raw angle",
+            settings.use_custom_overlay,
+            settings.angle_adjustment_count,
+            settings.raw_angle,
         )
         self.angle_error_checkbox = create_checkbox_row(
             content, "Show angle error", settings.angle_error
@@ -161,4 +168,5 @@ class EyeThrowsTab:
         self.angle_error_checkbox.config(state=checkbox_state)
         self.overlay_header_checkbox.config(state=checkbox_state)
         self.boat_hide_row.update()
+        self.raw_angle_row.update()
         self.rebuild_column_rows()

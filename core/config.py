@@ -30,6 +30,7 @@ class Customizations:
     overworld_coords_format: str
     angle_display_mode: str
     show_angle_adjustment_count: bool
+    show_raw_angle: bool
     show_angle_error: bool
     show_overlay_header: bool
     show_coords_based_on_dimension: bool
@@ -68,6 +69,7 @@ class Customizations:
             overworld_coords_format=data["overworld_coords_format"],
             angle_display_mode=data["angle_display_mode"],
             show_angle_adjustment_count=bool(data["show_angle_adjustment_count"]),
+            show_raw_angle=bool(data["show_raw_angle"]),
             show_angle_error=bool(data["show_angle_error"]),
             show_overlay_header=bool(data["show_overlay_header"]),
             show_coords_based_on_dimension=bool(data["show_coords_based_on_dimension"]),

@@ -87,3 +87,23 @@ class HideAfterRow:
         self.spinbox.config(state="normal" if row_enabled else "disabled")
         self.label.config(fg=row_color)
         self.seconds_label.config(fg=row_color)
+
+class SubCheckboxRow:
+    def __init__(self, parent, text, custom_variable, parent_variable, variable):
+        self.custom = custom_variable
+        self.parent = parent_variable
+
+        row = tk.Frame(parent)
+        row.pack(fill="x", pady=(0, 5))
+        tk.Label(row, text="    •", anchor="w").pack(side="left")
+        self.checkbox = tk.Checkbutton(row, variable=variable)
+        self.checkbox.pack(side="left")
+        self.label = tk.Label(row, text=text, anchor="w")
+        self.label.pack(side="left", padx=(4, 5))
+
+        parent_variable.trace_add("write", self.update)
+
+    def update(self, *arguments):
+        enabled = self.custom.get() and self.parent.get()
+        self.checkbox.config(state="normal" if enabled else "disabled")
+        self.label.config(fg="#000000" if enabled else "#777777")

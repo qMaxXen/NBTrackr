@@ -39,6 +39,7 @@ class CustomizerSettings:
         self.boat_hide_seconds = tk.IntVar()
         self.error_message = tk.BooleanVar()
         self.angle_adjustment_count = tk.BooleanVar()
+        self.raw_angle = tk.BooleanVar()
         self.angle_error = tk.BooleanVar()
         self.overlay_header = tk.BooleanVar()
 
@@ -87,6 +88,7 @@ class CustomizerSettings:
         self.boat_hide_seconds.set(int(customizations["boat_info_hide_after"]))
         self.error_message.set(customizations["show_error_message"])
         self.angle_adjustment_count.set(customizations["show_angle_adjustment_count"])
+        self.raw_angle.set(customizations["show_raw_angle"])
         self.angle_error.set(customizations["show_angle_error"])
         self.overlay_header.set(customizations["show_overlay_header"])
 
@@ -110,6 +112,7 @@ class CustomizerSettings:
             "overworld_coords_format": key_for_label(OVERWORLD_COORDS_LABELS, self.overworld_coords.get()),
             "angle_display_mode": key_for_label(ANGLE_MODE_LABELS, self.angle_mode.get()),
             "show_angle_adjustment_count": self.angle_adjustment_count.get(),
+            "show_raw_angle": self.raw_angle.get(),
             "show_angle_error": self.angle_error.get(),
             "show_overlay_header": self.overlay_header.get(),
             "show_coords_based_on_dimension": self.coords_by_dimension.get(),

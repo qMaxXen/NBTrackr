@@ -62,8 +62,8 @@ def angle_to_stronghold(chunk_x, chunk_z, player_position):
     ) - 180
     return signed_direction, turn
 
-def adjustment_count_parts(eye_throw):
-    angle_text = f"{eye_throw.angle_without_correction:.2f}"
+def adjustment_count_parts(eye_throw, show_raw_angle=True):
+    angle_text = f"{eye_throw.angle_without_correction:.2f}" if show_raw_angle else ""
     increments = eye_throw.correction_increments
     if increments == 0:
         return angle_text, None, None

@@ -119,6 +119,7 @@ def render_custom_eye_throws_image(api_state, customizations):
         hex_to_rgb(customizations.text_color, fallback=(0, 0, 0)), text_opacity
     )
     show_adjustment_count = customizations.show_angle_adjustment_count
+    show_raw_angle = customizations.show_raw_angle
     overworld_coords_format = customizations.overworld_coords_format
     negative_coords_enabled = customizations.negative_coords_color_enabled
     negative_coords_rgb = hex_to_rgb(
@@ -221,7 +222,7 @@ def render_custom_eye_throws_image(api_state, customizations):
     angle_error_rows = []
     for eye_throw in eye_throws:
         if show_adjustment_count:
-            adjustment_count_rows.append(adjustment_count_parts(eye_throw))
+            adjustment_count_rows.append(adjustment_count_parts(eye_throw, show_raw_angle))
         if show_angle_error and eye_throw.error is not None:
             angle_error_rows.append((f"{eye_throw.error:.4f}",))
 
@@ -476,14 +477,14 @@ def render_custom_eye_throws_image(api_state, customizations):
                 angle_text_width = text_width(angle_text, eye_throw_font)
                 count_text_width = text_width(count_text, eye_throw_font) if count_text else 0
                 text_total_width = angle_text_width + count_text_width
-                angle_x = (
-                    last_row_right_x - text_total_width
-                    if eye_throw_index == 0
-                    else first_angle_x + (first_angle_width - text_total_width) // 2
-                )
                 if eye_throw_index == 0:
-                    first_angle_x = angle_x
                     first_angle_width = text_total_width
+                    if not show_raw_angle:
+                        first_angle_width = max(
+                            text_total_width, text_width("Angle", eye_throw_font)
+                        )
+                    first_angle_x = last_row_right_x - first_angle_width
+                angle_x = first_angle_x + (first_angle_width - text_total_width) // 2
                 draw_custom_text(angle_x, text_y, angle_text, eye_throw_font, text_rgba)
                 if count_text:
                     base_color = (
