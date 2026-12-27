@@ -6,42 +6,42 @@ from PySide6.QtGui import (
     QFontMetrics,
     QImage,
     QPainter,
+    QRawFont,
 )
 
 FONT_FAMILY_CACHE = {}
 METRICS_CACHE = {}
 
+def create_font(size, font_path):
+    face = FONT_FAMILY_CACHE.get(font_path)
+    if face is None:
+        font_id = QFontDatabase.addApplicationFont(font_path)
+        if font_id == -1:
+            return None
 
-def create_font(size, custom_font_path="", fallback_family=None):
-    family = None
-    is_bold = False
-    is_italic = False
-    if custom_font_path:
-        if custom_font_path in FONT_FAMILY_CACHE:
-            family, is_bold, is_italic = FONT_FAMILY_CACHE[custom_font_path]
-        else:
-            font_id = QFontDatabase.addApplicationFont(custom_font_path)
-            if font_id != -1:
-                families = QFontDatabase.applicationFontFamilies(font_id)
-                if families:
-                    family = families[0]
-                    styles = QFontDatabase.styles(family)
-                    style_name = styles[0] if styles else ""
-                    is_bold = "Bold" in style_name
-                    is_italic = "Italic" in style_name or "Oblique" in style_name
-                    FONT_FAMILY_CACHE[custom_font_path] = (family, is_bold, is_italic)
-    if family is None:
-        family = fallback_family or "Liberation Sans"
-        is_bold = True
+        families = QFontDatabase.applicationFontFamilies(font_id)
+        raw_font = QRawFont(font_path, size)
+        if not families or not raw_font.isValid():
+            return None
+
+        raw_weight = int(raw_font.weight())
+        weight = min(
+            QFont.Weight,
+            key=lambda candidate: abs(candidate.value - raw_weight),
+        )
+        face = (families[0], weight, raw_font.style(), raw_font.styleName())
+        FONT_FAMILY_CACHE[font_path] = face
+
+    family, weight, style, style_name = face
     font = QFont(family)
     font.setPixelSize(size)
-    font.setBold(is_bold)
-    font.setItalic(is_italic)
+    font.setWeight(weight)
+    font.setStyle(style)
+    font.setStyleName(style_name)
     return font
 
-
 def font_metrics(font):
-    key = (font.family(), font.pixelSize(), font.bold())
+    key = font.key()
     metrics = METRICS_CACHE.get(key)
     if metrics is None:
         metrics = QFontMetrics(font)
