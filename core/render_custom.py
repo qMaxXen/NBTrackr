@@ -1,5 +1,6 @@
 import logging
 import os
+import re
 import time
 from PySide6.QtGui import QPainter
 from core.calculations import (
@@ -11,6 +12,7 @@ from core.calculations import (
 )
 from core.config import ASSETS_DIR, get_customizations
 from core.fonts import load_overlay_font
+from core.render_default import INFO_MESSAGE_SPLIT_AFTER, remove_html
 from core.qt_render import (
     apply_image_opacity,
     draw_text,
@@ -19,6 +21,7 @@ from core.qt_render import (
     create_blank_image,
     text_height,
     text_width,
+    font_metrics,
 )
 from core.state import status, status_lock
 from core.window import (
@@ -57,6 +60,134 @@ def create_text_function(painter, customizations):
 
     return draw_custom_text
 
+def wrap_text(text, font, max_width):
+    lines = []
+    current = ""
+    for word in text.split(" "):
+        test_line = f"{current} {word}" if current else word
+        if current and text_width(test_line, font) > max_width:
+            lines.append(current)
+            current = word
+        else:
+            current = test_line
+    if current:
+        lines.append(current)
+    return lines
+
+def shorten_information_message(message):
+    text = remove_html(message.message)
+
+    if message.type == "MISMEASURE":
+        return "Unusually large errors"
+
+    if message.type == "PORTAL_LINKING":
+        return "Portal linking risk"
+
+    if message.type == "NEXT_THROW_DIRECTION":
+        match = re.search(r"left (\d+) blocks, or right (\d+)", text)
+        if match:
+            left, right = match.groups()
+            return f"<-\xa0{left} / ->\xa0{right} for ~95%"
+
+    if message.type == "COMBINED_CERTAINTY":
+        match = re.search(r"\((-?\d+), (-?\d+)\).*?(\d+(?:\.\d+)?%)", text)
+        if match:
+            x, z, percentage = match.groups()
+            return f"{percentage} at nether coords ({x},\xa0{z})"
+
+    return text
+
+def append_information_messages(image, information_messages, customizations):
+    if not customizations.show_information_messages:
+        return image
+
+    messages = [
+        message
+        for message in information_messages
+        if message.type in INFO_MESSAGE_SPLIT_AFTER
+    ]
+    if not messages:
+        return image
+
+    font_size = max(8, int(customizations.font_size * 0.85))
+    font = load_overlay_font(font_size, customizations.font_name)
+    line_height = text_height(font)
+    line_gap = 4
+    padding = 10
+    icon_size = int(line_height * 1.1)
+    text_x = padding + icon_size + 8
+
+    texts = [shorten_information_message(message) for message in messages]
+    longest_piece = max(
+        text_width(piece, font) for text in texts for piece in text.split(" ")
+    )
+    width = max(image.width(), text_x + longest_piece + padding)
+    max_text_width = width - text_x - padding
+
+    blocks = []
+    for message, text in zip(messages, texts):
+        lines = wrap_text(text, font, max_text_width)
+        text_block_height = len(lines) * line_height + (len(lines) - 1) * line_gap
+        block_height = max(text_block_height, icon_size) + 10
+        blocks.append((message, lines, text_block_height, block_height))
+
+    total_height = image.height() + sum(block[3] for block in blocks)
+
+    background_rgba = with_alpha(
+        hex_to_rgb(customizations.background_color, fallback=(255, 255, 255)),
+        customizations.background_opacity,
+    )
+    text_rgb = hex_to_rgb(customizations.text_color, fallback=(0, 0, 0))
+    text_rgba = with_alpha(text_rgb, customizations.text_opacity)
+
+    result = create_blank_image(width, total_height, background_rgba)
+    painter = QPainter(result)
+    painter.setCompositionMode(QPainter.CompositionMode_Source)
+    painter.drawImage(0, 0, image)
+    draw_custom_text = create_text_function(painter, customizations)
+
+    y = image.height()
+    for message, lines, text_block_height, block_height in blocks:
+        painter.setCompositionMode(QPainter.CompositionMode_SourceOver)
+
+        line_y = y + (block_height - text_block_height) // 2
+
+        icon_file = "info_icon.png" if message.severity == "INFO" else "warning_icon.png"
+        icon = load_icon(os.path.join(ASSETS_DIR, icon_file), icon_size)
+        if icon is not None:
+            icon = apply_image_opacity(icon, customizations.text_opacity)
+            metrics = font_metrics(font)
+            letter = metrics.tightBoundingRect("H")
+            first_line_center = line_y + metrics.ascent() + letter.top() + letter.height() / 2
+            text_center = first_line_center + (text_block_height - line_height) / 2
+            painter.drawImage(padding, round(text_center - icon_size / 2), icon)
+        for line in lines:
+            match = None
+            if message.type == "COMBINED_CERTAINTY":
+                match = re.search(r"\d+\.?\d*%", line)
+
+            if match is None:
+                draw_custom_text(text_x, line_y, line, font, text_rgba)
+            else:
+                before = line[: match.start()]
+                percentage = match.group()
+                after = line[match.end():]
+                percentage_color = with_alpha(
+                    certainty_color(float(percentage.rstrip("%"))),
+                    customizations.text_opacity,
+                )
+                x = text_x
+                draw_custom_text(x, line_y, before, font, text_rgba)
+                x += text_width(before, font)
+                draw_custom_text(x, line_y, percentage, font, percentage_color)
+                x += text_width(percentage, font)
+                draw_custom_text(x, line_y, after, font, text_rgba)
+            line_y += line_height + line_gap
+
+        y += block_height
+
+    painter.end()
+    return result
 
 def render_custom_blind_image(blind_result, customizations):
     font = load_overlay_font(customizations.font_size, customizations.font_name)
@@ -534,7 +665,9 @@ def render_custom_eye_throws_image(api_state, customizations):
                 )
 
     painter.end()
-    return image
+    return append_information_messages(
+        image, api_state.information_messages, customizations
+    )
 
 def generate_custom_overlay():
     customizations = get_customizations()

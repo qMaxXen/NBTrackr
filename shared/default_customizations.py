@@ -12,6 +12,7 @@ DEFAULT_CUSTOMIZATIONS = {
     "show_coords_based_on_dimension": False,
     "show_boat_icon": True,
     "show_error_message": True,
+    "show_information_messages": True,
     "boat_info_hide_after": 10,
     "boat_info_hide_after_enabled": True,
     "show_blind_info": True,

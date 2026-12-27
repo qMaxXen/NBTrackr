@@ -1,4 +1,6 @@
-from core.api import ApiState, BlindResult, EyeThrow, PlayerPosition, Prediction
+from core.api import (
+    ApiState, BlindResult, EyeThrow, InformationMessage, PlayerPosition, Prediction,
+)
 import math
 
 PREVIEW_PREDICTIONS = (
@@ -50,18 +52,25 @@ PREVIEW_BLIND_RESULT = BlindResult(
     improve_distance=62,
 )
 
-PREVIEW_TRIANGULATION_STATE = ApiState(
-    has_stronghold_response=True,
-    result_type="TRIANGULATION",
-    predictions=PREVIEW_PREDICTIONS,
-    eye_throws=PREVIEW_EYE_THROWS,
-    player_position=PREVIEW_PLAYER_POSITION,
-)
-
 PREVIEW_BLIND_STATE = ApiState(
     has_stronghold_response=True,
     result_type="BLIND",
     player_position=PREVIEW_PLAYER_POSITION,
     is_blind_mode_enabled=True,
     blind_result=PREVIEW_BLIND_RESULT,
+)
+
+PREVIEW_TRIANGULATION_STATE = ApiState(
+    has_stronghold_response=True,
+    result_type="TRIANGULATION",
+    predictions=PREVIEW_PREDICTIONS,
+    eye_throws=PREVIEW_EYE_THROWS,
+    player_position=PREVIEW_PLAYER_POSITION,
+    information_messages=(
+        InformationMessage(
+            type="COMBINED_CERTAINTY",
+            severity="INFO",
+            message="Nether coords (300, 3) have 99.9% chance to hit the stronghold (it is between the top 2 offsets).",
+        ),
+    ),
 )

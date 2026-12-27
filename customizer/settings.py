@@ -38,6 +38,7 @@ class CustomizerSettings:
         self.boat_hide_enabled = tk.BooleanVar()
         self.boat_hide_seconds = tk.IntVar()
         self.error_message = tk.BooleanVar()
+        self.information_messages = tk.BooleanVar()
         self.angle_adjustment_count = tk.BooleanVar()
         self.raw_angle = tk.BooleanVar()
         self.angle_error = tk.BooleanVar()
@@ -87,6 +88,7 @@ class CustomizerSettings:
         self.boat_hide_enabled.set(customizations["boat_info_hide_after_enabled"])
         self.boat_hide_seconds.set(int(customizations["boat_info_hide_after"]))
         self.error_message.set(customizations["show_error_message"])
+        self.information_messages.set(customizations["show_information_messages"])
         self.angle_adjustment_count.set(customizations["show_angle_adjustment_count"])
         self.raw_angle.set(customizations["show_raw_angle"])
         self.angle_error.set(customizations["show_angle_error"])
@@ -118,6 +120,7 @@ class CustomizerSettings:
             "show_coords_based_on_dimension": self.coords_by_dimension.get(),
             "show_boat_icon": self.boat_icon.get(),
             "show_error_message": self.error_message.get(),
+            "show_information_messages": self.information_messages.get(),
             "boat_info_hide_after": self.boat_hide_seconds.get(),
             "boat_info_hide_after_enabled": self.boat_hide_enabled.get(),
             "show_blind_info": self.blind_info.get(),

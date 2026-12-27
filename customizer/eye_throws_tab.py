@@ -79,6 +79,10 @@ class EyeThrowsTab:
             "Show headers for angle error and angle adjustment count",
             settings.overlay_header,
         )
+        self.information_messages_checkbox = create_checkbox_row(
+            content, "Show information messages", settings.information_messages
+        )
+
         self.build_columns_section(content)
 
     def open_default_preview(self):
@@ -167,6 +171,7 @@ class EyeThrowsTab:
         self.error_message_checkbox.config(state=checkbox_state)
         self.angle_error_checkbox.config(state=checkbox_state)
         self.overlay_header_checkbox.config(state=checkbox_state)
+        self.information_messages_checkbox.config(state=checkbox_state)
         self.boat_hide_row.update()
         self.raw_angle_row.update()
         self.rebuild_column_rows()

@@ -36,6 +36,7 @@ class Customizations:
     show_coords_based_on_dimension: bool
     show_boat_icon: bool
     show_error_message: bool
+    show_information_messages: bool
     boat_info_hide_after: float
     boat_info_hide_after_enabled: bool
     show_blind_info: bool
@@ -75,6 +76,7 @@ class Customizations:
             show_coords_based_on_dimension=bool(data["show_coords_based_on_dimension"]),
             show_boat_icon=bool(data["show_boat_icon"]),
             show_error_message=bool(data["show_error_message"]),
+            show_information_messages=bool(data["show_information_messages"]),
             boat_info_hide_after=float(data["boat_info_hide_after"]),
             boat_info_hide_after_enabled=bool(data["boat_info_hide_after_enabled"]),
             show_blind_info=bool(data["show_blind_info"]),
