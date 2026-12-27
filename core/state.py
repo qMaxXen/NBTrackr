@@ -11,6 +11,8 @@ class OverlayTimers:
         "boat_last_angle",
         "boat_last_shown_state",
         "boat_show_until",
+        "overlay_hide_at",
+        "overlay_timed_out",
     )
 
     def __init__(self):
@@ -22,6 +24,8 @@ class OverlayTimers:
         self.boat_last_angle = None
         self.blind_show_until = 0.0
         self.blind_currently_showing = False
+        self.overlay_hide_at = float("inf")
+        self.overlay_timed_out = False
 
 class Status:
     __slots__ = ("api_state", "timers")
@@ -39,6 +43,13 @@ status = Status()
 def reset_status_disconnected():
     with status_lock:
         status.reset()
+
+def restart_overlay_timer(customizations):
+    status.timers.overlay_timed_out = False
+    if customizations.overlay_hide_after_enabled:
+        status.timers.overlay_hide_at = time.time() + customizations.overlay_hide_after
+    else:
+        status.timers.overlay_hide_at = float("inf")
 
 def update_boat_visibility(
     boat_state,

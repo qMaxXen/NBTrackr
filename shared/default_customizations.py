@@ -18,6 +18,8 @@ DEFAULT_CUSTOMIZATIONS = {
     "show_blind_info": True,
     "blind_info_hide_after": 20,
     "blind_info_hide_after_enabled": False,
+    "overlay_hide_after": 30,
+    "overlay_hide_after_enabled": False,
     "font_name": os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
         "assets",

@@ -19,6 +19,7 @@ from core.overlay_threads import (
     blind_timer_monitor_thread,
     boat_timer_monitor_thread,
     overlay_render_thread,
+    overlay_timer_monitor_thread,
 )
 from core.sse_client import check_ninjabrainbot_version, nb_connection_thread
 
@@ -64,6 +65,7 @@ USE_CUSTOM_PINNED_IMAGE = get_customizations().use_custom_pinned_image
 threading.Thread(target=nb_connection_thread, daemon=True).start()
 threading.Thread(target=blind_timer_monitor_thread, daemon=True).start()
 threading.Thread(target=boat_timer_monitor_thread, daemon=True).start()
+threading.Thread(target=overlay_timer_monitor_thread, daemon=True).start()
 threading.Thread(target=overlay_render_thread, args=(USE_CUSTOM_PINNED_IMAGE,), daemon=True).start()
 
 if HEADLESS:

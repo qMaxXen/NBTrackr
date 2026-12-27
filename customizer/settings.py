@@ -43,15 +43,14 @@ class CustomizerSettings:
         self.raw_angle = tk.BooleanVar()
         self.angle_error = tk.BooleanVar()
         self.overlay_header = tk.BooleanVar()
-
         self.column_order = []
         self.column_enabled = {key: tk.BooleanVar() for key in DEFAULT_CUSTOMIZATIONS["text_order"]}
         self.column_headers = {key: tk.StringVar() for key in DEFAULT_CUSTOMIZATIONS["text_order"]}
-
         self.blind_info = tk.BooleanVar()
         self.blind_hide_enabled = tk.BooleanVar()
         self.blind_hide_seconds = tk.IntVar()
-
+        self.overlay_hide_enabled = tk.BooleanVar()
+        self.overlay_hide_seconds = tk.IntVar()
         self.debug_mode = tk.BooleanVar()
         self.hide_method = tk.StringVar()
 
@@ -103,7 +102,8 @@ class CustomizerSettings:
         self.blind_info.set(customizations["show_blind_info"])
         self.blind_hide_enabled.set(customizations["blind_info_hide_after_enabled"])
         self.blind_hide_seconds.set(int(customizations["blind_info_hide_after"]))
-
+        self.overlay_hide_enabled.set(customizations["overlay_hide_after_enabled"])
+        self.overlay_hide_seconds.set(int(customizations["overlay_hide_after"]))
         self.debug_mode.set(customizations["debug_mode"])
         self.hide_method.set(HIDE_METHOD_LABELS.get(customizations["hide_method"], HIDE_METHOD_LABELS["withdraw"]))
 
@@ -126,6 +126,8 @@ class CustomizerSettings:
             "show_blind_info": self.blind_info.get(),
             "blind_info_hide_after": self.blind_hide_seconds.get(),
             "blind_info_hide_after_enabled": self.blind_hide_enabled.get(),
+            "overlay_hide_after": self.overlay_hide_seconds.get(),
+            "overlay_hide_after_enabled": self.overlay_hide_enabled.get(),
             "font_name": self.system_fonts.get(self.font.get(), BUNDLED_FONT_PATH),
             "font_size": self.font_size.get(),
             "background_color": self.background_color.get().strip(),

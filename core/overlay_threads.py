@@ -41,10 +41,12 @@ def blind_timer_monitor_thread():
                 with status_lock:
                     status.timers.blind_currently_showing = False
                     status.timers.blind_show_until = -1
-                try:
-                    schedule_overlay_update(hide_window)
-                except Exception:
-                    logger.exception("Failed to schedule hide_window from blind timer monitor")
+                    overlay_timed_out = status.timers.overlay_timed_out
+                if not overlay_timed_out:
+                    try:
+                        schedule_overlay_update(hide_window)
+                    except Exception:
+                        logger.exception("Failed to schedule hide_window from blind timer monitor")
                 time.sleep(1)
             else:
                 time.sleep(min(time_remaining, 1.0))
@@ -74,3 +76,20 @@ def boat_timer_monitor_thread():
                 time.sleep(min(time_remaining, 1.0))
         else:
             time.sleep(1)
+
+def overlay_timer_monitor_thread():
+    logger.debug("[System] Overlay timer monitor thread started")
+    while True:
+        with status_lock:
+            expired = (
+                not status.timers.overlay_timed_out
+                and time.time() >= status.timers.overlay_hide_at
+            )
+            if expired:
+                status.timers.overlay_timed_out = True
+
+        if expired:
+            logger.debug("[Timer Monitor] Overlay timer expired")
+            request_overlay_render()
+
+        time.sleep(0.2)

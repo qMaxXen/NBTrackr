@@ -1151,6 +1151,13 @@ def generate_default_overlay():
                 render(state, boat_state=displayed_boat_state, force_empty=True)
             )
 
+    with status_lock:
+        overlay_timed_out = status.timers.overlay_timed_out
+
+    if overlay_timed_out:
+        show_empty_overlay_or_hide(EMPTY_API_STATE, boat_state or "NONE")
+        return
+
     if not api_state.has_stronghold_response:
         show_empty_overlay_or_hide(EMPTY_API_STATE, "NONE")
         return

@@ -109,7 +109,7 @@ def append_information_messages(image, information_messages, customizations):
     if not messages:
         return image
 
-    font_size = max(8, int(customizations.font_size * 0.85))
+    font_size = max(8, int(customizations.font_size * 0.90))
     font = load_overlay_font(font_size, customizations.font_name)
     line_height = text_height(font)
     line_gap = 4
@@ -688,6 +688,11 @@ def generate_custom_overlay():
 
     with status_lock:
         api_state = status.api_state
+        overlay_timed_out = status.timers.overlay_timed_out
+
+    if overlay_timed_out:
+        show_blank_custom_overlay_or_hide(customizations)
+        return
 
     if not api_state.has_stronghold_response:
         schedule_overlay_update(clear_overlay_image)

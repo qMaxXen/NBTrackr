@@ -42,6 +42,8 @@ class Customizations:
     show_blind_info: bool
     blind_info_hide_after: float
     blind_info_hide_after_enabled: bool
+    overlay_hide_after: float
+    overlay_hide_after_enabled: bool
     font_name: str
     font_size: int
     background_color: str
@@ -82,6 +84,8 @@ class Customizations:
             show_blind_info=bool(data["show_blind_info"]),
             blind_info_hide_after=float(data["blind_info_hide_after"]),
             blind_info_hide_after_enabled=bool(data["blind_info_hide_after_enabled"]),
+            overlay_hide_after=float(data["overlay_hide_after"]),
+            overlay_hide_after_enabled=bool(data["overlay_hide_after_enabled"]),
             font_name=data["font_name"],
             font_size=int(data["font_size"]),
             background_color=data["background_color"],

@@ -9,6 +9,7 @@ from core.config import get_customizations
 from core.overlay_threads import request_overlay_render
 from core.state import (
     reset_status_disconnected,
+    restart_overlay_timer,
     status,
     status_lock,
     update_boat_visibility,
@@ -149,8 +150,11 @@ def handle_nb_disconnect():
 def on_boat_event(boat_response):
     with status_lock:
         customizations = get_customizations()
-        api_state = status.api_state.updated_with_boat_response(boat_response)
+        previous_api_state = status.api_state
+        api_state = previous_api_state.updated_with_boat_response(boat_response)
         status.api_state = api_state
+        if api_state != previous_api_state:
+            restart_overlay_timer(customizations)
 
         update_boat_visibility(
             api_state.boat_state,
@@ -166,8 +170,11 @@ def on_boat_event(boat_response):
 def on_stronghold_event(stronghold_response):
     with status_lock:
         customizations = get_customizations()
-        api_state = status.api_state.updated_with_stronghold_response(stronghold_response)
+        previous_api_state = status.api_state
+        api_state = previous_api_state.updated_with_stronghold_response(stronghold_response)
         status.api_state = api_state
+        if api_state != previous_api_state:
+            restart_overlay_timer(customizations)
 
         if (
             not api_state.is_blind_mode_enabled
@@ -196,6 +203,8 @@ def on_blind_event(blind_response):
         previous_api_state = status.api_state
         api_state = previous_api_state.updated_with_blind_response(blind_response)
         status.api_state = api_state
+        if api_state != previous_api_state:
+            restart_overlay_timer(customizations)
 
         blind_enabled = api_state.is_blind_mode_enabled
         blind_result = api_state.blind_result
@@ -227,14 +236,16 @@ def on_blind_event(blind_response):
 
     request_overlay_render()
 
-
 def on_information_messages_event(information_messages_response):
     with status_lock:
-        status.api_state = status.api_state.updated_with_information_messages_response(
+        previous_api_state = status.api_state
+        api_state = previous_api_state.updated_with_information_messages_response(
             information_messages_response
         )
+        status.api_state = api_state
+        if api_state != previous_api_state:
+            restart_overlay_timer(get_customizations())
     request_overlay_render()
-
 
 def nb_connection_thread():
     logger.debug("[System] SSE connection started")

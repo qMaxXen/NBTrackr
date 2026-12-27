@@ -23,6 +23,7 @@ class GeneralTab:
             "Automatically hide window when nothing to show",
             settings.auto_hide_window,
         )
+        self.build_hide_after_row(content)
         self.build_font_row(content)
         create_spinbox_row(content, "Font size", settings.font_size, 8, 48)
         create_spinbox_row(
@@ -48,6 +49,23 @@ class GeneralTab:
         settings.portal_color_enabled.trace_add(
             "write", lambda *arguments: self.update_states()
         )
+        settings.overlay_hide_enabled.trace_add(
+            "write", lambda *arguments: self.update_states()
+        )
+
+    def build_hide_after_row(self, parent):
+        create_checkbox_row(
+            parent, "Automatically hide window after a specified time", self.settings.overlay_hide_enabled
+        )
+        row = create_row(parent, (0, 5))
+        tk.Label(row, text="    •", anchor="w").pack(side="left")
+        self.overlay_hide_seconds_label = tk.Label(row, text="Hide after", anchor="w")
+        self.overlay_hide_seconds_label.pack(side="left", padx=(4, 5))
+        self.overlay_hide_spinbox = tk.Spinbox(
+            row, from_=1, to=300, textvariable=self.settings.overlay_hide_seconds, width=5
+        )
+        self.overlay_hide_spinbox.pack(side="left", padx=5)
+        tk.Label(row, text="seconds", anchor="w").pack(side="left")
 
     def build_font_row(self, parent):
         row = create_row(parent)
@@ -149,3 +167,6 @@ class GeneralTab:
         portal_state = "normal" if portal_enabled else "disabled"
         self.portal_entry.config(state=portal_state)
         self.portal_button.config(state=portal_state)
+        hide_enabled = self.settings.overlay_hide_enabled.get()
+        self.overlay_hide_spinbox.config(state="normal" if hide_enabled else "disabled")
+        self.overlay_hide_seconds_label.config(fg="#000000" if hide_enabled else "#777777")
