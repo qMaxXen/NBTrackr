@@ -4,7 +4,7 @@ import os
 import threading
 from PySide6.QtCore import QObject, Qt, Signal
 from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QLabel, QLayout, QVBoxLayout, QWidget
 from core.config import (
     CLICK_THROUGH,
     CONFIG_DIR,
@@ -64,6 +64,7 @@ class OverlayWindow(QWidget):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
+        layout.setSizeConstraint(QLayout.SetNoConstraint)
 
         self.label = QLabel(self)
         self.label.setContentsMargins(0, 0, 0, 0)
