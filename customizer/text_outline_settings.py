@@ -4,7 +4,7 @@ from customizer.widgets import create_color_row
 def open_text_outline_settings(enabled_variable, color_variable, width_variable):
     window = tk.Toplevel()
     window.title("Text Outline Settings")
-    window.resizable(False, False)
+    window.resizable(True, True)
     window.grab_set()
 
     content = tk.Frame(window)

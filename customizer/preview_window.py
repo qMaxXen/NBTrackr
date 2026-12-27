@@ -25,7 +25,7 @@ class PreviewWindow:
 
         self.window = tk.Toplevel()
         self.window.title(title)
-        self.window.resizable(False, False)
+        self.window.resizable(True, True)
 
         self.label = tk.Label(self.window, bd=0, highlightthickness=0)
         self.label.pack(padx=20, pady=20)
