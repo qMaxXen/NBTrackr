@@ -9,8 +9,8 @@
 A program that displays Ninjabrain Bot's in an always-on-top window. You can choose from two types of overlays: the default overlay shows a replica of Ninjabrain Bot's window, and a custom overlay which is a more minimal overlay with more customization options. This is mainly useful for **single-monitor** users, but also helpful for those with a second monitor. On Wayland, this can be used to have Ninjabrain Bot on your second monitor.
 
 <div align="center">
-<img src="https://github.com/user-attachments/assets/fdebfe5e-de52-45e6-b30a-76bb04703e5a" width="400"/>
-<img src="https://github.com/user-attachments/assets/e06a5e6c-55f5-4062-9399-e114271edee9" width="400"/>
+<img src="https://github.com/user-attachments/assets/fc4bb005-536d-47b9-a3b0-364969f7935f" width="400"/>
+<img src="https://github.com/user-attachments/assets/4718e684-d394-4a6e-aa62-1c0a1bd5c1bb" width="400"/>
 </div>
 
 ## Installation
