@@ -37,6 +37,11 @@ nbtrackr --headless
 
 ## Custom Overlay
 - Shows a more minimal overlay with significantly more customization options compared to the default overlay.
+- Shows the information messages:
+  - "Unusually large errors"
+  - "Portal linking risk"
+  - "<- X / -> X for ~95%"
+  - "X% at nether coords X"
 - Shows the blind information.
 - Shows the "Could not determine" error message.
 - Shows boat states.
@@ -45,14 +50,15 @@ nbtrackr --headless
 
 ## Configuring Overlay Window
 - Type `nbtrackr --settings` in the terminal to customize the overlay.
+- You have to restart `nbtrackr` to apply settings changes.
 - Every customization is saved to `~/.config/NBTrackr/customizations.json`.
 - Note that when `Use custom overlay` is disabled under the `General` tab, many settings will be grayed out, as they only apply to the custom overlay.
 
 ### General tab
-<img width="597" height="442" alt="image" src="https://github.com/user-attachments/assets/748d3920-9874-443d-aa62-a5887399f659" />
+<img width="592" height="519" alt="image" src="https://github.com/user-attachments/assets/55821ee9-bf8c-48fc-9753-5423fa351ab2" />
 
 ### Eye Throws Overlay tab
-<img width="597" height="679" alt="image" src="https://github.com/user-attachments/assets/27ae6a82-f872-4096-b83b-a286eaa5bd66" />
+<img width="596" height="750" alt="image" src="https://github.com/user-attachments/assets/ec0948a0-6cb0-4285-9fe6-63cef7eed835" />
 
 ### Blind Coords Overlay tab
 <img width="597" height="148" alt="image" src="https://github.com/user-attachments/assets/0f3c613f-3bd8-4493-b426-29b8917c139a" />
