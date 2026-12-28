@@ -334,7 +334,10 @@ def render_custom_eye_throws_image(api_state, customizations):
                     chunk_x, chunk_z, overworld_coords_format
                 )
                 if show_coords_by_dimension and in_nether:
-                    overworld_x, overworld_z = round(overworld_x / 8), round(overworld_z / 8)
+                    if overworld_coords_format == "chunk":
+                        overworld_x, overworld_z = chunk_x // 8, chunk_z // 8
+                    else:
+                        overworld_x, overworld_z = round(overworld_x / 8), round(overworld_z / 8)
                 cells.append(("coords", (overworld_x, overworld_z)))
 
             elif key == "nether_coords":
