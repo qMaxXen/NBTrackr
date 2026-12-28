@@ -280,6 +280,9 @@ def render_custom_eye_throws_image(api_state, customizations):
         "nether_coords": "Nether",
     }
 
+    if show_coords_by_dimension and not in_nether:
+        header_labels["nether_coords"] = header_labels["overworld_coords"]
+
     result_rows = []
 
     portal_link_per_prediction = []
@@ -336,7 +339,7 @@ def render_custom_eye_throws_image(api_state, customizations):
 
             elif key == "nether_coords":
                 if show_coords_by_dimension and not in_nether:
-                    nether_x, nether_z = overworld_coordinates(chunk_x, chunk_z, "four_four")
+                    nether_x, nether_z = overworld_coordinates(chunk_x, chunk_z, overworld_coords_format)
                 else:
                     nether_x, nether_z = nether_coordinates(chunk_x, chunk_z)
                 cells.append(("nether_coords_val", (nether_x, nether_z)))
