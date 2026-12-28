@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from shared.default_customizations import DEFAULT_CUSTOMIZATIONS
 
 # Program version
-APP_VERSION = "v2.7.1"
+APP_VERSION = "v2.8.0"
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS_DIR = os.path.join(BASE_DIR, "assets")
